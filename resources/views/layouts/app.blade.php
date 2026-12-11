@@ -34,6 +34,8 @@
 <body>
     <header>
         <div class="nav-group">
+            <a href="{{ route('role.index') }}">Role</a>
+            <a href="{{ route('user.index') }}">User</a>
             <a href="{{ route('barang.index') }}">Barang</a>
             <a href="{{ route('satuan.index') }}">Satuan</a>
             <a href="{{ route('vendor.index') }}">Vendor</a>

@@ -9,7 +9,7 @@ class VendorController extends Controller
 {
     public function index()
     {
-        $vendors = DB::select('SELECT idvendor, nama_vendor, badan_hukum, status FROM vendor ORDER BY idvendor ASC');
+        $vendors = DB::select('SELECT idvendor, nama_vendor, badan_hukum, status FROM view_vendor ORDER BY idvendor ASC');
 
         return view('vendor.index', compact('vendors'));
     }

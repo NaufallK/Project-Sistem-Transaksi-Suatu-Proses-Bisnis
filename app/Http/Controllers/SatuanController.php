@@ -9,7 +9,7 @@ class SatuanController extends Controller
 {
     public function index()
     {
-        $satuans = DB::select('SELECT idsatuan, nama_satuan, status FROM satuan ORDER BY idsatuan ASC');
+        $satuans = DB::select('SELECT idsatuan, nama_satuan, status FROM view_satuan ORDER BY idsatuan ASC');
 
         return view('satuan.index', compact('satuans'));
     }

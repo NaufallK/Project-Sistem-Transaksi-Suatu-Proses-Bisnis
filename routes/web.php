@@ -7,12 +7,24 @@ use App\Http\Controllers\PenerimaanController;
 use App\Http\Controllers\PengadaanController;
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\SatuanController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\VendorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return redirect()->route('barang.index');
 });
+
+// Master: Role
+Route::resource('role', RoleController::class)
+    ->except(['show'])
+    ->parameters(['role' => 'id']);
+
+// Master: User (VIEW view_user_role)
+Route::resource('user', UserController::class)
+    ->except(['show'])
+    ->parameters(['user' => 'id']);
 
 // Master: Barang (VIEW view_barang_satuan + Stored Procedure sp_tambah_barang)
 Route::resource('barang', BarangController::class)
