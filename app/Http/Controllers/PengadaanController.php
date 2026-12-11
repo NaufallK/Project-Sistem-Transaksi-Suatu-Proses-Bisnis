@@ -44,7 +44,7 @@ class PengadaanController extends Controller
     {
         return view('pengadaan.create', [
             'users' => DB::select("SELECT iduser, username FROM user ORDER BY username"),
-            'vendors' => DB::select("SELECT idvendor, nama_vendor FROM vendor WHERE status = 1 ORDER BY nama_vendor"),
+            'vendors' => DB::select("SELECT idvendor, nama_vendor FROM view_vendor_aktif ORDER BY nama_vendor"),
             'barangs' => collect(DB::select("
                 SELECT b.idbarang, b.nama, b.harga, s.nama_satuan
                 FROM barang b 

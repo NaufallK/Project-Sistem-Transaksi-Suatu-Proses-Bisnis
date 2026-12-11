@@ -9,12 +9,7 @@ class MarginPenjualanController extends Controller
 {
     public function index()
     {
-        $margins = DB::select(
-            'SELECT m.idmargin_penjualan, m.persen, m.status, m.iduser, m.created_at, m.updated_at, u.username
-             FROM margin_penjualan m
-             LEFT JOIN user u ON u.iduser = m.iduser
-             ORDER BY m.idmargin_penjualan ASC'
-        );
+        $margins = DB::select('SELECT * FROM view_margin_penjualan ORDER BY idmargin_penjualan ASC');
 
         return view('margin.index', compact('margins'));
     }
