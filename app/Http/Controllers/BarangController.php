@@ -43,7 +43,7 @@ class BarangController extends Controller
 
         return redirect()
             ->route('barang.index')
-            ->with('success', 'Barang berhasil ditambahkan lewat sp_tambah_barang.');
+            ->with('success', 'Barang berhasil ditambahkan.');
     }
 
     public function edit(int $id)
